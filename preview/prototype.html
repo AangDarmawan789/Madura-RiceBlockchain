@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Perancangan Prototype — MaduRice-Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{rice:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'},chain:{50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617'}}}}}</script>
+<style>
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#1e293b}::-webkit-scrollbar-thumb{background:#16a34a;border-radius:3px}
+.glass{background:rgba(15,23,42,.7);backdrop-filter:blur(16px)}
+.text-gradient{background:linear-gradient(135deg,#22c55e 0%,#4ade80 50%,#f59e0b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+</style>
+</head>
+<body class="bg-chain-950 text-chain-100 font-sans antialiased min-h-screen">
+
+<nav class="fixed top-0 inset-x-0 z-50 glass border-b border-chain-800/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-16">
+<a href="trace.html" class="flex items-center gap-2"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-rice-500 to-rice-700 flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 015.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></div><span class="text-xl font-bold text-gradient">MaduRice-Chain</span></a>
+<div class="hidden md:flex items-center gap-6 text-sm text-chain-300">
+    <a href="trace.html" class="hover:text-rice-400 transition">Telusur</a>
+    <a href="panduan.html" class="hover:text-rice-400 transition">Panduan</a>
+    <a href="dokumen.html" class="hover:text-rice-400 transition">Dokumen</a>
+    <a href="prototype.html" class="text-rice-400 font-semibold transition">Prototype DSC</a>
+    <a href="dashboard.html" class="px-4 py-2 rounded-lg bg-rice-600 hover:bg-rice-500 text-white text-sm font-medium transition">Portal Aktor</a>
+</div>
+</div></div></nav>
+
+<main class="pt-32 pb-20 px-4 max-w-5xl mx-auto">
+    <div class="mb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rice-500/10 border border-rice-500/20 text-rice-400 text-xs font-medium mb-6">Dokumen Desain Teknis</div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Perancangan Prototype</h1>
+        <h2 class="text-xl md:text-2xl font-bold text-chain-300 mb-6">Aplikasi Digital Supply Chain (DSC)</h2>
+        <p class="text-chain-400 text-lg max-w-2xl mx-auto">Spesifikasi sistem, arsitektur data, DFD, dan rancangan UX/UI untuk ekosistem tata niaga beras Madura berbasis blockchain.</p>
+    </div>
+
+    <div class="space-y-12">
+        
+        <!-- 1. Nama Aplikasi -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">1. Nama Aplikasi</h3>
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-rice-500 to-rice-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-rice-500/20"><svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 015.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></div>
+                <div>
+                    <h4 class="text-xl font-extrabold text-rice-400">MaduRice-Chain</h4>
+                    <p class="text-chain-400 text-sm mt-1">Madura Rice Blockchain Traceability System (Digital Supply Chain Berbasis MBRRSM & Hyperledger Fabric).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Analisis Kebutuhan Sistem -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">2. Analisis Kebutuhan Sistem (Requirement System Analysis)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-chain-800/50 p-5 rounded-xl border border-chain-700">
+                    <h4 class="text-white font-bold mb-3 flex items-center gap-2"><svg class="w-5 h-5 text-rice-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>Kebutuhan Fungsional</h4>
+                    <ul class="list-disc pl-5 text-chain-300 text-sm space-y-2">
+                        <li>Sistem harus mampu mencatat data panen oleh aktor Petani Hulu (Varietas, Berat, Lokasi).</li>
+                        <li>Sistem harus memvalidasi data penggilingan (RMU) dengan memastikan ID Gabah berasal dari Petani yang sah.</li>
+                        <li>Sistem harus memberi <em>flagging</em> otomatis jika kadar air beras > 14%.</li>
+                        <li>Sistem harus mampu menyembunyikan data rahasia finansial (biaya pupuk, biaya giling, biaya transportasi).</li>
+                        <li>Sistem harus menyediakan portal pencarian Batch ID beras (Traceability) bagi konsumen akhir.</li>
+                    </ul>
+                </div>
+                <div class="bg-chain-800/50 p-5 rounded-xl border border-chain-700">
+                    <h4 class="text-white font-bold mb-3 flex items-center gap-2"><svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Kebutuhan Non-Fungsional</h4>
+                    <ul class="list-disc pl-5 text-chain-300 text-sm space-y-2">
+                        <li><strong>Keamanan:</strong> Integritas data dijamin menggunakan SHA-256 Hash di On-Chain Ledger.</li>
+                        <li><strong>Privasi:</strong> Implementasi enkripsi AES (via Laravel Crypt) untuk kerahasiaan data komersial.</li>
+                        <li><strong>Ketersediaan (Usability):</strong> UI responsif berbasis Tailwind CSS yang bekerja pada Desktop dan Mobile.</li>
+                        <li><strong>Integritas Waktu:</strong> Fitur keterlambatan (delay) untuk mensimulasikan proses <em>Endorsing Peers</em> saat menyimpan ke blockchain.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Perancangan Basis Data -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">3. Perancangan Basis Data (Database Design)</h3>
+            <p class="text-chain-300 text-sm mb-4">Database relasional dibangun menggunakan MySQL/MariaDB (via Laravel Migrations) dengan skema hibrida yang memisahkan Off-Chain Storage dan atribut On-Chain. Tabel utama meliputi:</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-chain-300">
+                    <thead class="bg-chain-800/80 text-chain-100 font-semibold border-b border-chain-700">
+                        <tr>
+                            <th class="px-4 py-3 rounded-tl-lg">Nama Tabel</th>
+                            <th class="px-4 py-3">Fungsi</th>
+                            <th class="px-4 py-3 rounded-tr-lg">Primary Key</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-chain-800">
+                        <tr class="hover:bg-chain-800/30">
+                            <td class="px-4 py-3 font-mono text-rice-400">users</td>
+                            <td class="px-4 py-3">Menyimpan identitas aktor (Petani, RMU, Distributor), Role, dan Sertifikat X.509.</td>
+                            <td class="px-4 py-3 font-mono">id_user</td>
+                        </tr>
+                        <tr class="hover:bg-chain-800/30">
+                            <td class="px-4 py-3 font-mono text-rice-400">hulu_panen</td>
+                            <td class="px-4 py-3">Pencatatan data gabah mentah, lahan, dan biaya tertutup.</td>
+                            <td class="px-4 py-3 font-mono">id_panen</td>
+                        </tr>
+                        <tr class="hover:bg-chain-800/30">
+                            <td class="px-4 py-3 font-mono text-rice-400">produksi_milling</td>
+                            <td class="px-4 py-3">Data transformasi gabah menjadi beras, uji mutu (Kadar Air, Patah), dan pembentukan Batch ID.</td>
+                            <td class="px-4 py-3 font-mono">id_milling</td>
+                        </tr>
+                        <tr class="hover:bg-chain-800/30">
+                            <td class="px-4 py-3 font-mono text-rice-400">distribusi_hilir</td>
+                            <td class="px-4 py-3">Tracking perpindahan logistik beras yang menghubungkan Batch ID ke titik penjualan.</td>
+                            <td class="px-4 py-3 font-mono">id_distribusi</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. ERD -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">4. Perancangan Entity Relationship Diagram (ERD)</h3>
+            <p class="text-chain-300 text-sm mb-6">Pemetaan relasi antar entitas mengikuti model pasokan rantai linear:</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 bg-chain-950 p-6 rounded-xl border border-chain-800">
+                <div class="p-4 bg-chain-800 border border-chain-700 rounded-lg text-center w-full md:w-auto shadow-md">
+                    <span class="block text-white font-bold">USERS</span>
+                    <span class="text-xs text-chain-400 font-mono">(id_user)</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center hidden md:block">
+                    <span class="block">1</span>
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    <span class="block">N</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center md:hidden rotate-90 my-2">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+                <div class="p-4 bg-rice-900/40 border border-rice-500/30 rounded-lg text-center w-full md:w-auto shadow-md">
+                    <span class="block text-white font-bold">HULU_PANEN</span>
+                    <span class="text-xs text-chain-400 font-mono">(id_panen)</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center hidden md:block">
+                    <span class="block">1</span>
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    <span class="block">1</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center md:hidden rotate-90 my-2">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+                <div class="p-4 bg-chain-800 border border-chain-700 rounded-lg text-center w-full md:w-auto shadow-md">
+                    <span class="block text-white font-bold">PRODUKSI_MILLING</span>
+                    <span class="text-xs text-chain-400 font-mono">(id_milling, batch_id)</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center hidden md:block">
+                    <span class="block">1</span>
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    <span class="block">N</span>
+                </div>
+                <div class="text-chain-500 text-xs text-center md:hidden rotate-90 my-2">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+                <div class="p-4 bg-amber-900/20 border border-amber-500/20 rounded-lg text-center w-full md:w-auto shadow-md">
+                    <span class="block text-white font-bold">DISTRIBUSI_HILIR</span>
+                    <span class="text-xs text-chain-400 font-mono">(id_distribusi)</span>
+                </div>
+            </div>
+            <p class="text-chain-400 text-xs mt-4 italic text-center">*Setiap aktor (users) bisa melakukan input banyak transaksi. Gabah (id_panen) diolah menjadi Beras (batch_id), yang kemudian bisa didistribusikan dalam beberapa armada pengiriman (distribusi_hilir).</p>
+        </section>
+
+        <!-- 5. DFD -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">5. Perancangan DFD (Data Flow Diagram)</h3>
+            <p class="text-chain-300 text-sm mb-4"><strong>DFD Level 0 (Diagram Konteks)</strong> mendefinisikan 4 entitas eksternal yang berinteraksi dengan Sistem Blockchain MaduRice-Chain:</p>
+            <ul class="list-disc pl-5 text-chain-300 text-sm space-y-2">
+                <li><strong>Petani:</strong> Mengirimkan (Input) data gabah mentah, menerima konfirmasi ID Panen dari blockchain.</li>
+                <li><strong>RMU (Penggilingan):</strong> Membaca (Query) data ID Panen, Mengirimkan (Input) data produksi dan Batch ID, menerima status konsensus.</li>
+                <li><strong>Distributor:</strong> Membaca data Batch ID, Mengirimkan rute dan status logistik, menerima konfirmasi pengiriman.</li>
+                <li><strong>Konsumen Akhir:</strong> Memberikan kueri pencarian (Batch ID / QR Code), menerima tampilan riwayat lini masa lengkap (Traceability) serta validasi keaslian hash data.</li>
+            </ul>
+        </section>
+
+        <!-- 6. UI / UX -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">6. Perancangan UI/UX (User Interface & Experience)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-white font-bold mb-2">Desain Konseptual</h4>
+                    <p class="text-chain-300 text-sm mb-4">Sistem didesain dengan pendekatan <strong>Modern Dark Mode</strong> untuk memberikan kesan premium, teknologi tinggi (blockchain), namun tetap membumi pada tema agrikultur.</p>
+                    <ul class="list-disc pl-5 text-chain-300 text-sm space-y-1">
+                        <li><strong>Tema & Layout:</strong> Dashboard dengan Grid Layout yang <em>clean</em>. Penggunaan <em>Glassmorphism</em> (transparansi & blur) pada panel navigasi.</li>
+                        <li><strong>Animasi (Micro-interactions):</strong> Transisi yang lembut pada tombol, animasi <em>spinner</em> saat simulasi <em>endorsing peers</em> blockchain bekerja.</li>
+                        <li><strong>Palet Warna:</strong>
+                            <div class="flex gap-2 mt-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-950 border border-slate-700" title="Background (Slate 950)"></div>
+                                <div class="w-8 h-8 rounded-full bg-green-500 border border-green-400" title="Primary (Emerald 500) - Agriculture"></div>
+                                <div class="w-8 h-8 rounded-full bg-amber-500 border border-amber-400" title="Warning/Highlight (Amber 500)"></div>
+                                <div class="w-8 h-8 rounded-full bg-red-500 border border-red-400" title="Fraud Alert (Red 500)"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-2">Pola Interaksi</h4>
+                    <p class="text-chain-300 text-sm mb-4">Aplikasi menggunakan <strong>Single Page Application (SPA) simulation</strong> via Alpine.js. Pengguna (aktor) dapat berpindah antar formulir (Hulu, Produksi, Hilir) dalam hitungan milidetik tanpa perlu memuat ulang seluruh halaman web.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Fitur dan Menu -->
+        <section class="p-8 rounded-2xl bg-chain-900/80 border border-chain-800">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-chain-800 pb-2">7. Perancangan Fitur dan Menu</h3>
+            <div class="space-y-4">
+                <div class="p-4 bg-chain-800/40 rounded-xl border border-chain-700">
+                    <h4 class="text-rice-400 font-bold mb-1">A. Portal Publik (Telusur / Konsumen)</h4>
+                    <p class="text-chain-300 text-sm mb-2">Tersedia pada <code class="text-chain-500">trace.html</code></p>
+                    <ul class="list-disc pl-5 text-chain-300 text-sm">
+                        <li><strong>Pencarian Batch ID:</strong> Mengkueri status beras dari Ledger.</li>
+                        <li><strong>Detektor Fraud Otomatis (BR-08):</strong> Memicu notifikasi keamanan jika ada ketidaksesuaian Hash SHA-256 antara On-chain dan Off-chain (Demo mode: ketik 'fraud').</li>
+                        <li><strong>Lini Masa Dinamis:</strong> Merender kartu perjalanan secara berurutan sesuai bukti transaksi di blockchain.</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-chain-800/40 rounded-xl border border-chain-700">
+                    <h4 class="text-rice-400 font-bold mb-1">B. Dashboard Portal Aktor</h4>
+                    <p class="text-chain-300 text-sm mb-2">Tersedia pada <code class="text-chain-500">dashboard.html</code></p>
+                    <ul class="list-disc pl-5 text-chain-300 text-sm">
+                        <li><strong>Role Switcher:</strong> Fitur cepat berganti peran antara Petani, RMU, Distributor, dan Admin untuk kebutuhan demo purwarupa.</li>
+                        <li><strong>Dashboard Analytics:</strong> Ringkasan transaksi dan indikator aktif Batch yang terverifikasi dalam block (cth: #14,230).</li>
+                        <li><strong>Formulir Channel 1 (Input Panen):</strong> Fitur untuk Petani memasukkan data lahan dan tonase.</li>
+                        <li><strong>Formulir Channel 2 (Input Milling):</strong> Fitur bagi RMU mencatat proses giling. Terintegrasi fitur <em>Auto-Flagging</em> untuk parameter kadar air berlebih.</li>
+                        <li><strong>Formulir Channel 3 (Manajemen Logistik):</strong> Fitur mencatat plat kendaraan truk beras dan riwayat pengiriman hingga pasar tujuan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="border-t border-chain-800 py-8 text-center mt-12 bg-chain-950">
+    <p class="text-chain-500 text-xs">Desain Blueprint Digital Supply Chain © 2026 MaduRice-Chain.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MaduRice-Chain Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #012211;
+    --bg-gradient: linear-gradient(135deg, rgba(1, 34, 17, 0.85) 0%, rgba(2, 6, 23, 0.95) 100%);
+    --card-bg: rgba(8, 20, 12, 0.75);
+    --card-border: rgba(34, 197, 94, 0.25);
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --btn-secondary-bg: rgba(30, 41, 59, 0.7);
+    --btn-secondary-border: rgba(148, 163, 184, 0.2);
+    --btn-secondary-text: #cbd5e1;
+    --btn-secondary-hover-bg: rgba(30, 41, 59, 0.9);
+    --toggle-bg: rgba(30, 41, 59, 0.7);
+    --toggle-border: rgba(148, 163, 184, 0.2);
+    --toggle-color: #94a3b8;
+  }
+  
+  html[data-theme="light"] {
+    --bg-color: #dcfce7;
+    --bg-gradient: linear-gradient(135deg, rgba(220, 252, 231, 0.85) 0%, rgba(241, 245, 249, 0.9) 100%);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(34, 197, 94, 0.35);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --btn-secondary-bg: rgba(241, 245, 249, 0.8);
+    --btn-secondary-border: rgba(203, 213, 225, 0.5);
+    --btn-secondary-text: #334155;
+    --btn-secondary-hover-bg: rgba(226, 232, 240, 0.9);
+    --toggle-bg: rgba(255, 255, 255, 0.8);
+    --toggle-border: rgba(203, 213, 225, 0.5);
+    --toggle-color: #475569;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient), url('group_madura_farmers.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.8s ease-out;
+    transition: background 0.3s ease, border 0.3s ease;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    background: linear-gradient(135deg, #22c55e 0%, #4ade80 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+  p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+  }
+  .btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  a {
+    display: block;
+    padding: 16px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .g {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .g:hover {
+    box-shadow: 0 12px 28px rgba(34, 197, 94, 0.4);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #15803d, #16a34a);
+  }
+  .s {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--btn-secondary-border);
+    color: var(--btn-secondary-text);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .s:hover {
+    border-color: #22c55e;
+    color: #fff;
+    background: var(--btn-secondary-hover-bg);
+    transform: translateY(-2px);
+  }
+  .theme-toggle-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
+    color: var(--toggle-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  .theme-toggle-btn:hover {
+    transform: scale(1.1);
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+  <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+    <svg class="sun-icon" style="display:none; width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+    </svg>
+    <svg class="moon-icon" style="display:block; width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+    </svg>
+  </button>
+
+  <div class="card">
+    <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg, #22c55e, #15803d); margin-bottom: 20px; box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3)">
+      <svg style="width: 32px; height: 32px; color: white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 015.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+      </svg>
+    </div>
+    <h1>MaduRice-Chain</h1>
+    <p>Sistem Pelacakan Keaslian Beras Madura Berbasis Blockchain. Silakan pilih portal untuk melihat preview.</p>
+    <div class="btn-container">
+      <a href="trace.html" class="g">🌾 Portal Konsumen (Telusur)</a>
+      <a href="dashboard.html" class="s">📊 Dashboard Aktor Internal</a>
+    </div>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const sunIcon = themeToggle.querySelector('.sun-icon');
+    const moonIcon = themeToggle.querySelector('.moon-icon');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'light') {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      } else {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      setTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
